@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AegisGuard AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="popup-body">
+  <header class="popup-header">
+    <div class="brand">
+      <img src="../icons/icon32.png" alt="AegisGuard" class="brand-icon" />
+      <span>AegisGuard</span>
+      <span class="brand-sub">AI</span>
+    </div>
+    <div class="mode-toggle" id="modeToggle">
+      <button data-mode="simple" class="active" aria-label="Simple view">Simple</button>
+      <button data-mode="technical" aria-label="Technical view">Tech</button>
+    </div>
+  </header>
+
+  <main class="popup-content" id="main">
+    <section class="score-hero">
+      <div class="score-ring-wrap">
+        <svg viewBox="0 0 82 82">
+          <circle class="score-ring-bg" cx="41" cy="41" r="34"></circle>
+          <circle class="score-ring-fg" id="scoreRing" cx="41" cy="41" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
+        </svg>
+        <div class="score-value">
+          <span class="score-num" id="scoreNum">--</span>
+          <span class="score-max">/ 100</span>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <span class="status-pill" id="statusPill">Scanning…</span>
+        <div class="domain-label" id="domainLabel">Current Tab</div>
+        <div class="hero-summary" id="heroSummary">Analyzing website security signals locally…</div>
+        <div class="confidence-line" id="confidenceLine"></div>
+      </div>
+    </section>
+
+    <section class="card" id="qaCard">
+      <div class="card-title">
+        <span>Instant Security Check</span>
+      </div>
+      <div class="qa-list" id="qaList"></div>
+    </section>
+
+    <section class="card" id="findingsCard">
+      <div class="card-title">
+        <span>Key Findings</span>
+        <span id="findingsCount" class="mono"></span>
+      </div>
+      <div class="finding-list" id="findingList"></div>
+    </section>
+
+    <div class="btn-row">
+      <button class="btn btn-primary flex-1" id="openDashboardBtn" aria-label="Open full security report">Full Security Report</button>
+      <button class="btn" id="rescanBtn" title="Deep Rescan" aria-label="Rescan current page">Rescan</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-sm flex-1" id="allowBtn" aria-label="Trust this site">Trust Site</button>
+      <button class="btn btn-sm btn-danger flex-1" id="blockBtn" aria-label="Block this site">Block Site</button>
+      <button class="btn btn-sm" id="settingsBtn" aria-label="Open settings">Settings</button>
+    </div>
+  </main>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

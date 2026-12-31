@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AegisGuard AI — Security Warning</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="warning-shell">
+    <div class="warning-box">
+      <div class="warning-shield">🛡️</div>
+      <span class="status-pill" style="background:rgba(239,68,68,0.2);color:#fca5a5;border-color:rgba(239,68,68,0.45);">Critical Threat Blocked</span>
+      <h1 style="font-size:26px;font-weight:800;margin-top:12px;">AegisGuard Stopped You From Visiting a Dangerous Site</h1>
+      <p class="muted mt-8" id="reasonText">This website triggered critical phishing, malware, scam, or wallet-drainer indicators.</p>
+
+      <div class="card mt-16">
+        <div class="card-title">Blocked Destination</div>
+        <div class="mono" style="font-size:13px;word-break:break-all;" id="blockedUrl"></div>
+        <div class="mt-8 muted" style="font-size:12px;">Trust Score: <strong style="color:#ef4444;" id="blockedScore">0 / 100</strong></div>
+      </div>
+
+      <div class="btn-row mt-16">
+        <button class="btn btn-primary" id="backBtn">← Go Back to Safety</button>
+        <button class="btn" id="dashboardBtn">Open Security Dashboard</button>
+        <button class="btn btn-danger" id="proceedBtn">Proceed Anyway (Unsafe)</button>
+      </div>
+      <p class="muted mt-12" style="font-size:11.5px;">AegisGuard protects you privately on your device. Only continue if you are completely certain this address is legitimate.</p>
+    </div>
+  </div>
+  <script src="warning.js" type="module"></script>
+</body>
+</html>

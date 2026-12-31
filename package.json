@@ -1,0 +1,15 @@
+{
+  "name": "aegis-guard-extension",
+  "version": "1.0.0",
+  "description": "AI-Powered Universal Browser Cybersecurity Extension (Manifest V3)",
+  "type": "module",
+  "scripts": {
+    "generate-icons": "node scripts/generate-icons.js",
+    "test": "node --test tests/engines.test.js",
+    "validate": "node scripts/validate-extension.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

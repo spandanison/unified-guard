@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AegisGuard AI — Security Command Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dash-layout">
+    <aside class="dash-sidebar">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="AegisGuard" class="brand-icon" />
+        <span>AegisGuard</span>
+        <span class="brand-sub">AI</span>
+      </div>
+
+      <nav class="dash-nav" id="dashNav">
+        <button data-tab="overview" class="active">📊 Overview & Weekly Report</button>
+        <button data-tab="active">🔍 Active Site Deep Report</button>
+        <button data-tab="privacy">👁️ Privacy Dashboard</button>
+        <button data-tab="downloads">📥 Download Guardian</button>
+        <button data-tab="passwords">🔑 Passwords & Breaches</button>
+        <button data-tab="lab">🤖 Crypto & AI Threat Lab</button>
+        <button data-tab="extensions">🧩 Extension Auditor</button>
+        <button data-tab="intel">🌐 Threat Intel & Settings</button>
+      </nav>
+
+      <div style="margin-top:auto;" class="card">
+        <div class="card-title">Protection Engine</div>
+        <div style="font-size:12px;color:var(--good);font-weight:700;" id="sidebarStatus">● Active (Local-First)</div>
+        <div class="muted" style="font-size:11px;margin-top:4px;" id="sidebarFeedMeta">Offline DB ready</div>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <!-- OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="dash-page-header">
+          <div>
+            <h1 class="dash-title">Safe Browsing Dashboard</h1>
+            <p class="dash-subtitle">Real-time protection telemetry, weekly cybersecurity summary, and browsing history.</p>
+          </div>
+          <button class="btn btn-primary" id="refreshDashBtn">Refresh Data</button>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Weekly Cybersecurity Report</div>
+            <div id="weeklySummary"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Personalized Recommendations</div>
+            <div id="recommendationsList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Recent Security History</span>
+            <span class="mono muted" id="historyCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Trust Score</th>
+                  <th>Threat Level</th>
+                  <th>Warnings</th>
+                  <th>Trackers</th>
+                  <th>When</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVE SITE DEEP REPORT -->
+      <section class="tab-panel" id="tab-active">
+        <div class="dash-page-header">
+          <div>
+            <h1 class="dash-title">Site Deep Security Report</h1>
+            <p class="dash-subtitle">10-domain analysis breakdown, MITRE ATT&CK mapping, RDAP domain age & Certificate Transparency.</p>
+          </div>
+          <div class="btn-row">
+            <select id="activeSiteSelect" style="width:260px;"></select>
+            <button class="btn" id="lookupRdapBtn">RDAP / CT Lookup</button>
+            <button class="btn btn-primary" id="exportReportBtn">Export JSON</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" id="activeHeroCard"></div>
+          <div class="card">
+            <div class="card-title">Security Engine Scores (Lower Risk = Better)</div>
+            <div id="engineBars"></div>
+          </div>
+        </div>
+
+        <div class="card mb-12" id="rdapCard" style="display:none;">
+          <div class="card-title">Live WHOIS / RDAP & Certificate Transparency Logs</div>
+          <div id="rdapResult"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Detailed Findings (Simple + Technical)</div>
+          <div class="finding-list" id="activeFindings"></div>
+        </div>
+      </section>
+
+      <!-- PRIVACY DASHBOARD -->
+      <section class="tab-panel" id="tab-privacy">
+        <div class="dash-page-header">
+          <div>
+            <h1 class="dash-title">Privacy & Anti-Fingerprinting Dashboard</h1>
+            <p class="dash-subtitle">Trackers, session replay scripts, Canvas/Audio/WebGL fingerprinting, and permission activity.</p>
+          </div>
+        </div>
+        <div class="stats-grid" id="privacyStatsGrid"></div>
+        <div class="card">
+          <div class="card-title">Observed Third-Party Trackers Across Open Tabs</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Site</th><th>Tracker Domain</th><th>Category</th><th>Risk</th></tr>
+              </thead>
+              <tbody id="privacyTrackersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOWNLOAD GUARDIAN -->
+      <section class="tab-panel" id="tab-downloads">
+        <div class="dash-page-header">
+          <div>
+            <h1 class="dash-title">Download Guardian & Local File Inspector</h1>
+            <p class="dash-subtitle">Automatic download screening plus drag-and-drop SHA-256 & spoofed-header scanning (100% local).</p>
+          </div>
+        </div>
+
+        <div class="card mb-12">
+          <div class="dropzone" id="fileDropzone">
+            <div style="font-size:28px;">🛡️</div>
+            <div style="font-weight:700;margin-top:6px;">Drop any file here or click to inspect locally</div>
+            <div class="muted" style="font-size:12px;margin-top:4px;">Computes SHA-256, checks executable magic bytes (MZ/ELF), detects double-extension & RTLO spoofing, and checks VirusTotal if configured.</div>
+            <input type="file" id="fileInput" style="display:none;" />
+          </div>
+          <div id="localFileResult" class="mt-12"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Download Security History</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>File</th><th>Verdict</th><th>Risk</th><th>Categories</th><th>When</th></tr>
+              </thead>
+              <tbody id="downloadsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASSWORDS & BREACHES -->
+      <section class="tab-panel" id="tab-passwords">
+        <div class="dash-page-header">
+          <div>
+            <h1 class="dash-title">Password Security & Data Breach Intelligence</h1>
+            <p class="dash-subtitle">Privacy-first k-anonymity password check (only 5 SHA-1 hash chars leave your device) + historical breach database.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Password Strength & Breach Check</div>
+            <div class="form-group">
+              <label class="field-label" for="pwInput">Test a password (never saved or logged)</label>
+              <input type="password" id="pwInput" placeholder="Enter password to check strength & breaches…" />
+            </div>
+            <button class="btn btn-primary" id="checkPwBtn">Analyze Password</button>
+            <div id="pwResult" class="mt-12"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Search Company Data Breach Database</div>
+            <div class="form-group">
+              <input type="text" id="breachSearchInput" placeholder="Search domain or company (e.g. adobe.com, lastpass, yahoo)…" />
+            </div>
+            <div id="breachList" style="max-height:360px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CRYPTO & AI THREAT LAB -->
+      <section class="tab-panel" id="tab-lab">
+        <div class="dash-page-header">
+          <div>
+            <h1 class="dash-title">Crypto & AI Threat Inspector</h1>
+            <p class="dash-subtitle">Paste any suspicious link, email, DM, giveaway, AI chatbot prompt, or crypto message to inspect instantly.</p>
+          </div>
+        </div>
+
+        <div class="card mb-12">
+          <div class="form-group">
+            <label class="field-label" for="labUrl">Suspicious URL (optional)</label>
+            <input type="url" id="labUrl" placeholder="https://secure-microsoft-login.xyz/verify" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="labText">Suspicious Email / Message / Prompt / Website Text</label>
+            <textarea id="labText" rows="6" placeholder="Paste email content, giveaway text, wallet instructions, or hidden prompt text…"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="runLabBtn">Analyze Threat Signals</button>
+            <button class="btn" id="labSamplePhishBtn">Load Phishing Sample</button>
+            <button class="btn" id="labSamplePromptBtn">Load Prompt Injection Sample</button>
+            <button class="btn" id="labSampleCryptoBtn">Load Wallet Drainer Sample</button>
+          </div>
+        </div>
+
+        <div id="labOutput"></div>
+      </section>
+
+      <!-- EXTENSION AUDITOR -->
+      <section class="tab-panel" id="tab-extensions">
+        <div class="dash-page-header">
+          <div>
+            <h1 class="dash-title">Browser Extension Security Auditor</h1>
+            <p class="dash-subtitle">Inspects installed extensions for excessive permissions, toxic combinations, sideloading, and conflicts.</p>
+          </div>
+          <button class="btn btn-primary" id="runAuditBtn">Run Extension Audit</button>
+        </div>
+        <div id="extConflicts"></div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Extension</th><th>Status</th><th>Risk</th><th>Install Type</th><th>Key Permission Findings</th></tr>
+              </thead>
+              <tbody id="extAuditBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- THREAT INTEL & SETTINGS -->
+      <section class="tab-panel" id="tab-intel">
+        <div class="dash-page-header">
+          <div>
+            <h1 class="dash-title">Threat Intelligence Feeds & Settings</h1>
+            <p class="dash-subtitle">Configure local-only mode, live free threat feeds, optional API keys, and allowlist/blocklist rules.</p>
+          </div>
+          <button class="btn btn-primary" id="refreshFeedsBtn">Update Free Feeds Now</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Protection Controls</div>
+            <div class="switch-row">
+              <div><strong>Real-Time Protection</strong><div class="muted" style="font-size:11.5px;">Continuously score sites & guard downloads</div></div>
+              <input type="checkbox" id="setProtection" />
+            </div>
+            <div class="switch-row">
+              <div><strong>Block Critical Sites</strong><div class="muted" style="font-size:11.5px;">Show full-page shield warning on critical threats</div></div>
+              <input type="checkbox" id="setBlockCritical" />
+            </div>
+            <div class="switch-row">
+              <div><strong>Floating On-Page Trust Badge</strong><div class="muted" style="font-size:11.5px;">Show subtle Trust Score pill in corner of pages</div></div>
+              <input type="checkbox" id="setFloatingBadge" />
+            </div>
+            <div class="switch-row">
+              <div><strong>Real-Time Notifications</strong><div class="muted" style="font-size:11.5px;">Browser alerts for high-risk sites & downloads</div></div>
+              <input type="checkbox" id="setNotifications" />
+            </div>
+            <div class="switch-row">
+              <div><strong>Local-Only Privacy Mode</strong><div class="muted" style="font-size:11.5px;">Disable all outbound network threat checks</div></div>
+              <input type="checkbox" id="setLocalOnly" />
+            </div>
+            <div class="switch-row">
+              <div><strong>HIBP k-Anonymity Password Checks</strong><div class="muted" style="font-size:11.5px;">Only sends first 5 SHA-1 hash characters</div></div>
+              <input type="checkbox" id="setHibp" />
+            </div>
+            <div class="switch-row">
+              <div><strong>Automatic Free Feed Updates</strong><div class="muted" style="font-size:11.5px;">URLhaus, OpenPhish, CISA KEV catalog</div></div>
+              <input type="checkbox" id="setFreeFeeds" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Optional Threat Intel API Keys</div>
+            <p class="muted mb-12" style="font-size:12px;">Keys stay strictly inside local browser storage. Feeds without keys remain honestly disabled.</p>
+            <div class="form-group">
+              <label class="field-label" for="keyVT">VirusTotal API Key</label>
+              <input type="password" id="keyVT" placeholder="Optional v3 API key" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="keyGSB">Google Safe Browsing v4 Key</label>
+              <input type="password" id="keyGSB" placeholder="Optional API key" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="keyAbuse">AbuseIPDB Key</label>
+              <input type="password" id="keyAbuse" placeholder="Optional API key" />
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="keyOtx">AlienVault OTX Key</label>
+              <input type="password" id="keyOtx" placeholder="Optional API key" />
+            </div>
+            <button class="btn btn-primary" id="saveSettingsBtn">Save Settings & Keys</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Connected Threat Intelligence Sources</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Source</th><th>Type</th><th>Status</th></tr></thead>
+                <tbody id="feedsStatusBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Allowlist & Blocklist</div>
+            <div class="form-group">
+              <div class="btn-row">
+                <input type="text" id="listDomainInput" placeholder="example.com" class="flex-1" />
+                <button class="btn btn-sm" id="addAllowBtn">Allow</button>
+                <button class="btn btn-sm btn-danger" id="addBlockBtn">Block</button>
+              </div>
+            </div>
+            <div id="listsContainer"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard.js" type="module"></script>
+</body>
+</html>
